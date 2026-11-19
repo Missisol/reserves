@@ -449,6 +449,7 @@ onBeforeUnmount(() => {
   font-weight: 600;
   background: var(--color-primary);
   color: var(--color-primary-foreground);
+  pointer-events: none;
 }
 
 .status-badge--inactive {
@@ -459,7 +460,7 @@ onBeforeUnmount(() => {
 .actions {
   display: flex;
   justify-content: space-between;
-  /* gap: 0.5rem; */
+  gap: .5rem;
 }
 
 .action-btn {
@@ -471,11 +472,11 @@ onBeforeUnmount(() => {
   justify-content: center;
   color: var(--color-muted-foreground);
   transition: var(--transition-smooth);
-  min-width: 2.5rem;
-  height: 2.5rem;
+  flex: fit-content;
+  padding-block: .5rem;
+  padding-inline: .5rem;
 }
 
-.pagination__btn:hover,
 .action-btn:hover {
   color: var(--color-primary);
 }
@@ -492,6 +493,7 @@ onBeforeUnmount(() => {
 .action-btn > svg {
   width: 1.25rem;
   height: 1.25rem;
+  flex: none;
 }
 
 .empty {

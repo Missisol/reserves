@@ -151,6 +151,10 @@ const visiblePages = computed(() => {
   cursor: pointer;
 }
 
+.pagination__btn:hover {
+  color: var(--color-primary);
+}
+
 .pagination__btn--text {
   border: none;
   font-size: 1.5rem;
