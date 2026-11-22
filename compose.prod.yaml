@@ -25,10 +25,13 @@ services:
     volumes:
       - ./frontend:/app
       - /app/node_modules
+      # TLS-сертификаты для HTTPS (см. ./setup-https.sh)
+      - ./certs:/etc/nginx/ssl:ro
     env_file:
       - ./.env.prod
     ports:
       - "8084:80"
+      - "8443:443"
     depends_on:
       - backend
     networks:

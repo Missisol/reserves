@@ -3,6 +3,7 @@ import { defineConfig, loadEnv } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
 import { Features } from 'lightningcss'
+import { VitePWA } from 'vite-plugin-pwa'
 
 // Plugin to dynamically set favicon based on environment variable.
 // VITE_APP_FAVICON_PATH is read at config load time from process.env.
@@ -38,6 +39,40 @@ export default defineConfig(({ mode }) => {
       vue(),
       ...(isDev ? [vueDevTools()] : []),
       faviconPlugin(),
+      VitePWA({
+        registerType: 'autoUpdate',
+        includeAssets: ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png'],
+        manifest: {
+          name: 'Запасы',
+          short_name: 'Запасы',
+          description: 'Приложение для учёта запасов',
+          theme_color: '#15ba67',
+          background_color: '#ffffff',
+          display: 'standalone',
+          start_url: '/',
+          icons: [
+            { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+            { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+            { src: '/icon-mask.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          ],
+        },
+        workbox: {
+          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+          navigateFallback: '/index.html',
+          runtimeCaching: [
+            {
+              // API: network-first с fallback на кэш (данные нужны свежие, но offline допустим)
+              urlPattern: /\/api\//,
+              handler: 'NetworkFirst',
+              options: {
+                cacheName: 'api-cache',
+                networkTimeoutSeconds: 5,
+                expiration: { maxEntries: 50, maxAgeSeconds: 86400 },
+              },
+            },
+          ],
+        },
+      })
     ],
     server: {
       port: 5174,
