@@ -40,8 +40,8 @@ async function create() {
 
 <template>
   <ReserveLayout
-    @action="router.push({ path: '/' })"
     text="Назад к запасам"
+    @action="router.push({ path: '/' })"
   >
     <template #content>
       <ReserveForm

@@ -8,7 +8,7 @@ import CommonButton from '@/components/common/CommonButton.vue'
 import type { ReserveCategory, Reserve } from '@/@types/reserve'
 import { formatDateTime, toInputDate } from '@/utils/reserveHelpers'
 
-const { categories, createdAt } = defineProps<{
+const { categories, createdAt = '' } = defineProps<{
   categories: ReserveCategory[]
   createdAt?: string
 }>()
@@ -69,10 +69,10 @@ const router = useRouter()
       class="label"
     >Категория
       <CategorySelect
+        v-model:model="categoryModel"
         :categories="categories"
         idName="category"
         :isDefaultOption="true"
-        v-model:model="categoryModel"
       />
     </label>
     <label
@@ -81,8 +81,8 @@ const router = useRouter()
     >Вид
       <input
         id="kind"
-        class="input"
         v-model="model.kind"
+        class="input"
         type="text"
         placeholder="Например: крупа, картофель"
       >
@@ -97,10 +97,10 @@ const router = useRouter()
     >Описание
       <textarea
         id="description"
-        class="input"
         v-model="model.description"
+        class="input"
         rows="3"
-      ></textarea>
+      />
     </label>
     <div class="field-row">
       <label
@@ -109,8 +109,8 @@ const router = useRouter()
       >Количество
         <input
           id="quantity"
-          class="input"
           v-model.number="model.quantity"
+          class="input"
           type="number"
           min="0"
           step="0.01"
@@ -126,8 +126,8 @@ const router = useRouter()
       >Единица
         <input
           id="unit"
-          class="input"
           v-model="model.unit"
+          class="input"
           type="text"
           list="unit-options"
           placeholder="кг"
@@ -137,7 +137,7 @@ const router = useRouter()
             v-for="unit in unitOptions"
             :key="unit"
             :value="unit"
-          ></option>
+          />
         </datalist>
       </label>
     </div>
@@ -169,8 +169,8 @@ const router = useRouter()
       >Локация
         <input
           id="location"
-          class="input"
           v-model="model.location"
+          class="input"
           type="text"
           placeholder="Например: кладовая"
         >
@@ -181,8 +181,8 @@ const router = useRouter()
       >Место
         <input
           id="place"
-          class="input"
           v-model="model.place"
+          class="input"
           type="text"
           placeholder="Например: полка 2"
         >
@@ -196,12 +196,19 @@ const router = useRouter()
       <span>Запись активна</span>
     </label>
     <div class="button-wrapper">
-      <CommonButton buttonType="submit" className="save">
-        <template #text>Сохранить</template>
+      <CommonButton
+        buttonType="submit"
+        className="save"
+      >
+        <template #text>
+          Сохранить
+        </template>
       </CommonButton>
       <div class="common-button--dark">
         <CommonButton @buttonAction="cancel">
-          <template #text>Отмена</template>
+          <template #text>
+            Отмена
+          </template>
         </CommonButton>
       </div>
     </div>

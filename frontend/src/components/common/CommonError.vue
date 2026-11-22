@@ -1,12 +1,11 @@
 <script setup lang="ts">
-const { error } = defineProps<{
+const { error = '' } = defineProps<{
   error?: string
 }>()
 </script>
 
 <template>
   <div>
-    
     <p>{{ error }}</p>
   </div>
 </template>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { buttonType, disabled, className = ''  } = defineProps<{
+const { buttonType = 'button', disabled, className = ''  } = defineProps<{
   buttonType?: 'button' | 'submit' | 'reset',
   disabled?: boolean,
   className?: string,
@@ -12,12 +12,12 @@ const emit = defineEmits(['buttonAction'])
   <button
     :type="buttonType || 'button'"
     :disabled="disabled"
-    @click="emit('buttonAction')" 
-    class="common-button"
+    class="common-button" 
     :class="className"
+    @click="emit('buttonAction')"
   >
-    <slot name="icon"></slot>
-    <slot name="text"></slot>
+    <slot name="icon" />
+    <slot name="text" />
   </button>
 </template>
 

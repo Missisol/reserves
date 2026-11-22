@@ -3,8 +3,6 @@
   --maxContainer: 1320px;
   --radius: 0.75rem;
   --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-
-  interpolate-size: allow-keywords;
 }
 
 @property --icon-start {

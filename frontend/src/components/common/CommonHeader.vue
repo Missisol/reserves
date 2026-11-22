@@ -73,19 +73,18 @@ onBeforeUnmount(() => {
           >Запасы</span>
         </RouterLink>
         <div class="header__right">
-        <div
-            class="theme-switcher"
+          <div
             ref="switcher"
+            class="theme-switcher"
           >
             <button
               class="header__theme"
               :class="iconActiveName"
-              @click="toggleMenu"
               :aria-label="theme"
               aria-haspopup="menu"
               :aria-expanded="isMenuOpen"
-            >
-            </button>
+              @click="toggleMenu"
+            />
             <transition name="dropdown-fade">
               <div
                 v-if="isMenuOpen"
@@ -97,8 +96,8 @@ onBeforeUnmount(() => {
                   :key="item.name"
                   class="theme-menu__item"
                   :class="[{ active: theme === item.value }, item.className]"
-                  @click="setTheme(item.value)"
                   role="menuitem"
+                  @click="setTheme(item.value)"
                 >
                   <span>{{ item.name }}</span>
                 </button>

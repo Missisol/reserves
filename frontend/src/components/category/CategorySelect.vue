@@ -11,14 +11,14 @@ interface Props {
 }
 
 const model = defineModel<string | number>('model')
-const { categories, idName, className, isDefaultOption, isDisabledCondition } = defineProps<Props>()
+const { categories, idName = '', className = '', isDefaultOption, isDisabledCondition } = defineProps<Props>()
 </script>
 
 <template>
   <select
+    :id="idName"
     v-model="model"
     name="category"
-    :id="idName"
     class="category-select"
     :class="className"
   >
@@ -27,15 +27,18 @@ const { categories, idName, className, isDefaultOption, isDisabledCondition } = 
       value=""
       :selected="true"
       disabled
-    >--Выберите категорию--</option>
+    >
+      --Выберите категорию--
+    </option>
     <option 
       v-for="category in categories" 
       :key="category.id" 
       :value="category.id"
       :disabled="isDisabledCondition ? category?.name === '' : false"
-    >{{ category?.name || 'Без категории' }}</option>
+    >
+      {{ category?.name || 'Без категории' }}
+    </option>
   </select>
-
 </template>
 
 <style scoped>

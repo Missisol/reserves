@@ -13,12 +13,17 @@ const emit = defineEmits<{
 <template>
   <div class="layout">
     <div class="button-back">
-      <CommonButton class="arrow-left" @buttonAction="emit('action')">
-        <template #text>{{ text }}</template>
+      <CommonButton
+        class="arrow-left"
+        @buttonAction="emit('action')"
+      >
+        <template #text>
+          {{ text }}
+        </template>
       </CommonButton>
     </div>
     <section class="content">
-      <slot name="content"></slot>
+      <slot name="content" />
     </section>
   </div>
 </template>

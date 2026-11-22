@@ -113,7 +113,7 @@ function onHeaderClick(col: ReserveTableColumn) {
   }
 }
 
-watch(quantityPerPage, (newModel: number, _oldModel: number | undefined) => {
+watch(quantityPerPage, (newModel: number) => {
   setPerPage(newModel)
 })
 
@@ -133,12 +133,15 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="parent">
-
     <!-- Filters -->
     <section class="filters">
-      <h2 class="section__title">Фильтры</h2>
+      <h2 class="section__title">
+        Фильтры
+      </h2>
       <div class="filter">
-        <h3 class="filters__label">Статус:</h3>
+        <h3 class="filters__label">
+          Статус:
+        </h3>
         <ul class="filters__group">
           <li
             v-for="opt in statusOptions"
@@ -146,32 +149,42 @@ onBeforeUnmount(() => {
             class="filter-btn"
             :class="{ 'filter-btn--active': filters.status === opt.value }"
             @click="applyStatus(opt.value)"
-          >{{ opt.label }}</li>
+          >
+            {{ opt.label }}
+          </li>
         </ul>
       </div>
 
       <div class="filter">
-        <h3 class="filters__label">Категория:</h3>
+        <h3 class="filters__label">
+          Категория:
+        </h3>
         <ul class="filters__group">
           <li
             class="filter-btn"
             :class="{ 'filter-btn--active': !filters.category_id }"
             @click="applyCategory()"
-          >Все</li>
+          >
+            Все
+          </li>
           <li
             v-for="cat in reserveCategories"
             :key="cat.id"
             class="filter-btn"
             :class="{ 'filter-btn--active': filters.category_id === cat.id }"
             @click="applyCategory(cat)"
-          >{{ cat.name }}</li>
+          >
+            {{ cat.name }}
+          </li>
         </ul>
       </div>
     </section>
 
     <!-- Category management -->
     <TransitionDropdown v-model="isOpenCategoryManage">
-      <template #button>Управление категориями</template>
+      <template #button>
+        Управление категориями
+      </template>
       <div
         v-if="isOpenCategoryManage"
         class="category-manage"
@@ -183,20 +196,31 @@ onBeforeUnmount(() => {
 
 
     <section class="controls">
-      <h2 class="section__title">Запасы</h2>
+      <h2 class="section__title">
+        Запасы
+      </h2>
       <div class="controls__box">
-        <CommonButton @buttonAction="goToCreateReserve" className="plus">
-          <template #text>Добавить запас</template>
+        <CommonButton
+          className="plus"
+          @buttonAction="goToCreateReserve"
+        >
+          <template #text>
+            Добавить запас
+          </template>
         </CommonButton>
       </div>
     </section>
 
     <!-- Loading / Error / Empty -->
     <template v-if="isLoading && !reserves.length">
-      <p class="empty">Загрузка...</p>
+      <p class="empty">
+        Загрузка...
+      </p>
     </template>
     <template v-else-if="error">
-      <p class="empty error">{{ error }}</p>
+      <p class="empty error">
+        {{ error }}
+      </p>
     </template>
     <template v-else-if="!reserves.length">
       <p class="empty">
@@ -226,8 +250,14 @@ onBeforeUnmount(() => {
             </tr>
           </thead>
           <tbody>
-            <tr v-for="item in reserves" :key="item.id">
-              <td v-for="col in reserveTableColumns" :key="col.key">
+            <tr
+              v-for="item in reserves"
+              :key="item.id"
+            >
+              <td
+                v-for="col in reserveTableColumns"
+                :key="col.key"
+              >
                 <!-- datetime: ISO datetime → date part only -->
                 <template v-if="col.cellType === 'datetime'">
                   {{ formatDate(String((item as Record<string, unknown>)[col.key] ?? '').slice(0, 10)) }}
@@ -254,8 +284,7 @@ onBeforeUnmount(() => {
                       :to="`/reserves/${item.id}/edit`"
                       class="action-btn edit"
                       title="Редактировать"
-                    >
-                    </RouterLink>
+                    />
                     <button
                       class="action-btn action-btn--text"
                       :title="item.is_active ? 'Использовано' : 'Вернуть'"
@@ -267,8 +296,7 @@ onBeforeUnmount(() => {
                       class="action-btn action-btn--danger delete"
                       title="Удалить"
                       @click="openDeleteDialog(item.id)"
-                    >
-                    </button>
+                    />
                   </div>
                 </template>
                 <!-- text (default) -->
@@ -284,12 +312,12 @@ onBeforeUnmount(() => {
 
       <!-- Pagination -->
       <CommonPagination
+        v-model:model="quantityPerPage"
         :optionsData="perPageOptions"
         :pagination="pagination"
         :filters="filters"
         @setPage="setPage"
-        v-model:model="quantityPerPage" />
-
+      />
     </template>
 
     <!-- Delete confirmation -->

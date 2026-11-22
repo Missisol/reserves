@@ -102,8 +102,8 @@ watch(
 
 <template>
   <ReserveLayout
-    @action="router.push({ path: '/' })"
     text="Назад к запасам"
+    @action="router.push({ path: '/' })"
   >
     <template #content>
       <template v-if="currentReserve">

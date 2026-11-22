@@ -41,10 +41,14 @@ function handleBackdropClick(e: Event): void {
       >
         <div class="dialog">
           <div class="dialog__header">
-            <h3 class="dialog__title">{{ title }}</h3>
+            <h3 class="dialog__title">
+              {{ title }}
+            </h3>
           </div>
           <div class="dialog__body">
-            <p class="dialog__message">{{ message }}</p>
+            <p class="dialog__message">
+              {{ message }}
+            </p>
           </div>
           <div class="dialog__footer">
             <button

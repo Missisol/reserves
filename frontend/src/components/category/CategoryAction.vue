@@ -2,10 +2,9 @@
 interface Props {
   title?: string
   idName?: string
-  buttonTitle?: string
 }
 
-const { title, idName } = defineProps<Props>()
+const { title = '', idName = '' } = defineProps<Props>()
 
 const emit = defineEmits<{
   submitAction: [event: SubmitEvent]
@@ -23,12 +22,12 @@ const emit = defineEmits<{
     >{{ title }}
     </label>
     <div class="form__action">
-      <slot name="input"></slot>
+      <slot name="input" />
       <button
         type="submit"
         class="form__button"
       >
-        <slot name="icon"></slot>
+        <slot name="icon" />
       </button>
     </div>
   </form>

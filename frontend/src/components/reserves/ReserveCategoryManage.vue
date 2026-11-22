@@ -94,17 +94,17 @@ function clearInput() {
     <div class="form__action">
       <div class="form__inputs">
         <CategorySelect
+          v-model:model="categoryId"
           :categories="categories"
           idName="reserve_category_manage_select"
           className="input"
           :isDefaultOption="true"
           :isDisabledCondition="true"
-          v-model:model="categoryId"
         />
         <div class="input__container">
           <input
-            v-model="categoryName"
             id="reserve_category_manage_name"
+            v-model="categoryName"
             type="text"
             placeholder="Новое название категории"
             class="input"
@@ -127,14 +127,12 @@ function clearInput() {
           :disabled="!categoryId"
           className="form__button--delete delete"
           @buttonAction="handleDeleteClick"
-        >
-        </CommonButton>
+        />
         <CommonButton
           :disabled="!categoryId || !categoryName || selectedCategoryName === categoryName"
           className="form__button--update edit"
           @buttonAction="updateCategoryAction"
-        >
-        </CommonButton>
+        />
       </div>
     </div>
   </form>

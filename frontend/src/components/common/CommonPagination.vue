@@ -42,19 +42,24 @@ const visiblePages = computed(() => {
   <div class="pagination">
     <div class="pagination__controls">
       <div class="pagination__rows-per-page">
-        <label for="rows-per-page" class="pagination__label">Показывать:</label>
-      <select
-        v-model="model"
-        name="category"
-        id="rows-per-page"
-        class="category-select"
-      >
-        <option 
-          v-for="opt in optionsData" 
-          :key="opt" 
-          :value="opt"
-        >{{ opt }}</option>
-      </select>
+        <label
+          for="rows-per-page"
+          class="pagination__label"
+        >Показывать:</label>
+        <select
+          id="rows-per-page"
+          v-model="model"
+          name="category"
+          class="category-select"
+        >
+          <option 
+            v-for="opt in optionsData" 
+            :key="opt" 
+            :value="opt"
+          >
+            {{ opt }}
+          </option>
+        </select>
         <span class="pagination__label">записей</span>
       </div>
 
@@ -64,7 +69,10 @@ const visiblePages = computed(() => {
       </div>
     </div>
 
-    <nav class="pagination__pages" aria-label="Навигация по страницам">
+    <nav
+      class="pagination__pages"
+      aria-label="Навигация по страницам"
+    >
       <button
         class="pagination__btn pagination__btn--text"
         :disabled="!pagination.has_prev"
@@ -73,16 +81,24 @@ const visiblePages = computed(() => {
         ‹‹
       </button>
 
-      <template v-for="(page, idx) in visiblePages" :key="idx">
+      <template
+        v-for="(page, idx) in visiblePages"
+        :key="idx"
+      >
         <template v-if="page === '…'">
-          <span class="pagination__ellipsis" aria-hidden="true">…</span>
+          <span
+            class="pagination__ellipsis"
+            aria-hidden="true"
+          >…</span>
         </template>
         <button
           v-else
           class="pagination__btn"
           :class="{ 'pagination__btn--active': page === filters.page }"
           @click="emit('setPage', page)"
-        >{{ page }}</button>
+        >
+          {{ page }}
+        </button>
       </template>
 
       <button
@@ -93,7 +109,6 @@ const visiblePages = computed(() => {
         ››
       </button>
     </nav>
-
   </div>
 </template>
 

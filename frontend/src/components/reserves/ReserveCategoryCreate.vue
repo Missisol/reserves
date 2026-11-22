@@ -41,15 +41,15 @@ async function saveCategory(e: SubmitEvent) {
     >
       <template #input>
         <input
-          v-model="name"
           id="reserve_category_add"
+          v-model="name"
           type="text"
           placeholder="Название категории"
           class="input"
         >
       </template>
       <template #icon>
-        <span class="plus"></span>
+        <span class="plus" />
       </template>
     </CategoryAction>
     <span

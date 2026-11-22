@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const isOpen = defineModel()
+const isOpen = defineModel<boolean>()
 
 function triggerDropdown() {
   isOpen.value = !isOpen.value
@@ -12,12 +12,12 @@ function triggerDropdown() {
       :class="[isOpen ? 'open' : '', 'transition-button']"
       @click="triggerDropdown"
     >
-      <slot name="button"></slot>
+      <slot name="button" />
     </button>
     <Transition
       name="dropdown"
     >
-      <slot></slot>
+      <slot />
     </Transition>
   </div>
 </template>
