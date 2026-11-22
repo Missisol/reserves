@@ -8,9 +8,6 @@ import { useReservesStore } from '@/stores/reserves'
 import { formatDate, formatQuantity, getStatusLabel, getToggleLabel } from '@/utils/reserveHelpers'
 import { reserveTableColumns } from '@/utils/commonData'
 import CommonButton from '@/components/common/CommonButton.vue'
-import IconPlus from '@/components/icons/IconPlus.vue'
-import IconEdit from '@/components/icons/IconEdit.vue'
-import IconDelete from '@/components/icons/IconDelete.vue'
 import TransitionDropdown from '@/components/transition/TransitionDropdown.vue'
 import ReserveCategoryCreate from '@/components/reserves/ReserveCategoryCreate.vue'
 import ReserveCategoryManage from '@/components/reserves/ReserveCategoryManage.vue'
@@ -188,8 +185,7 @@ onBeforeUnmount(() => {
     <section class="controls">
       <h2 class="section__title">Запасы</h2>
       <div class="controls__box">
-        <CommonButton @buttonAction="goToCreateReserve">
-          <template #icon><IconPlus /></template>
+        <CommonButton @buttonAction="goToCreateReserve" className="plus">
           <template #text>Добавить запас</template>
         </CommonButton>
       </div>
@@ -256,10 +252,9 @@ onBeforeUnmount(() => {
                   <div class="actions">
                     <RouterLink
                       :to="`/reserves/${item.id}/edit`"
-                      class="action-btn"
+                      class="action-btn edit"
                       title="Редактировать"
                     >
-                      <IconEdit />
                     </RouterLink>
                     <button
                       class="action-btn action-btn--text"
@@ -269,11 +264,10 @@ onBeforeUnmount(() => {
                       {{ getToggleLabel(item.is_active) }}
                     </button>
                     <button
-                      class="action-btn action-btn--danger"
+                      class="action-btn action-btn--danger delete"
                       title="Удалить"
                       @click="openDeleteDialog(item.id)"
                     >
-                      <IconDelete />
                     </button>
                   </div>
                 </template>
@@ -484,6 +478,10 @@ onBeforeUnmount(() => {
 .action-btn--text {
   font-weight: 500;
   white-space: nowrap;
+}
+
+.action-btn--danger {
+  --icon-style-size: 1.25rem;
 }
 
 .action-btn--danger:hover {

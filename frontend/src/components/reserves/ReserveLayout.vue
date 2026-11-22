@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import CommonButton from '@/components/common/CommonButton.vue'
-import IconArrowLeft from '@/components/icons/IconArrowLeft.vue'
 
 const { text } = defineProps<{
   text: string
@@ -14,8 +13,7 @@ const emit = defineEmits<{
 <template>
   <div class="layout">
     <div class="button-back">
-      <CommonButton @buttonAction="emit('action')">
-        <template #icon><IconArrowLeft /></template>
+      <CommonButton class="arrow-left" @buttonAction="emit('action')">
         <template #text>{{ text }}</template>
       </CommonButton>
     </div>

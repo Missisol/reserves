@@ -3,9 +3,9 @@ import type { Theme } from '@/@types/common'
 import type { ReserveTableColumn } from '@/@types/reserve'
 
 export const themes: Theme[] = [
-  {name: 'Светлая', value: 'light'},
-  {name: 'Темная', value: 'dark'},
-  {name: 'Авто', value: 'light dark'}
+  {name: 'Светлая', value: 'light', className: 'sun'},
+  {name: 'Темная', value: 'dark', className: 'moon'},
+  {name: 'Авто', value: 'light dark', className: 'system'}
 ]
 
 export const reserveTableColumns: ReserveTableColumn[] = [

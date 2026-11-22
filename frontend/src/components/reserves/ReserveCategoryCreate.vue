@@ -3,7 +3,6 @@ import { ref } from 'vue'
 
 import { useReserveCategoriesStore } from '@/stores/reserveCategories'
 import CategoryAction from '@/components/category/CategoryAction.vue'
-import IconPlus from '@/components/icons/IconPlus.vue'
 
 const reserveCategoriesStore = useReserveCategoriesStore()
 const { getCategories, createCategory } = reserveCategoriesStore
@@ -50,7 +49,7 @@ async function saveCategory(e: SubmitEvent) {
         >
       </template>
       <template #icon>
-        <IconPlus />
+        <span class="plus"></span>
       </template>
     </CategoryAction>
     <span

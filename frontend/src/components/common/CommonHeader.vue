@@ -1,10 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount, useTemplateRef } from 'vue'
-import type { Component } from 'vue'
-
-import IconSun from '../icons/IconSun.vue'
-import IconMoon from '../icons/IconMoon.vue'
-import IconSystem from '../icons/IconSystem.vue'
+import { ref, onMounted, onBeforeUnmount, useTemplateRef, computed } from 'vue'
 import IconLogoSpoon from '../icons/IconLogoSpoon.vue'
 import { themes } from '@/utils/commonData'
 import type { ThemeValue } from '@/@types/common'
@@ -13,11 +8,7 @@ const isMenuOpen = ref<boolean>(false)
 const theme = ref<ThemeValue>('light dark')
 const switcherRef = useTemplateRef<HTMLElement>('switcher')
 
-const iconComponent: Record<ThemeValue, Component> = {
-  light: IconSun,
-  dark: IconMoon,
-  'light dark': IconSystem,
-}
+const iconActiveName = computed(() => themes.find((item) => item.value === theme.value)?.className ?? '')
 
 function applyTheme(value: ThemeValue): void {
   const colorScheme = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]')
@@ -88,12 +79,12 @@ onBeforeUnmount(() => {
           >
             <button
               class="header__theme"
+              :class="iconActiveName"
               @click="toggleMenu"
               :aria-label="theme"
               aria-haspopup="menu"
               :aria-expanded="isMenuOpen"
             >
-              <component :is="iconComponent[theme]" />
             </button>
             <transition name="dropdown-fade">
               <div
@@ -105,11 +96,10 @@ onBeforeUnmount(() => {
                   v-for="item in themes"
                   :key="item.name"
                   class="theme-menu__item"
-                  :class="[{ active: theme === item.value }]"
+                  :class="[{ active: theme === item.value }, item.className]"
                   @click="setTheme(item.value)"
                   role="menuitem"
                 >
-                  <component :is="iconComponent[item.value]"/>
                   <span>{{ item.name }}</span>
                 </button>
               </div>

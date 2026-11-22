@@ -4,7 +4,6 @@ import { useRouter } from 'vue-router'
 
 import CategorySelect from '@/components/category/CategorySelect.vue'
 import CommonButton from '@/components/common/CommonButton.vue'
-import IconSave from '@/components/icons/IconSave.vue'
 
 import type { ReserveCategory, Reserve } from '@/@types/reserve'
 import { formatDateTime, toInputDate } from '@/utils/reserveHelpers'
@@ -54,7 +53,7 @@ function sendForm() {
 }
 
 function cancel() {
-  router.push({ path: '/reserves' })
+  router.push({ path: '/' })
 }
 
 const router = useRouter()
@@ -197,8 +196,7 @@ const router = useRouter()
       <span>Запись активна</span>
     </label>
     <div class="button-wrapper">
-      <CommonButton buttonType="submit">
-        <template #icon><IconSave /></template>
+      <CommonButton buttonType="submit" className="save">
         <template #text>Сохранить</template>
       </CommonButton>
       <div class="common-button--dark">

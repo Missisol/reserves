@@ -7,6 +7,33 @@
   interpolate-size: allow-keywords;
 }
 
+@property --icon-start {
+  syntax: '*';
+  inherits: false;
+}
+
+@container style(--icon-start) {
+  ::before {
+    --icon-start: inherit;
+    content: "" / var(--icon-style-alt, "");
+    display: inline-block;
+    overflow: hidden;
+    /* Centers the icon on the cap height: https://blog.kizu.dev/cap-height-align/
+      overflow: hidden makes the box's baseline its bottom edge (clip does not). */
+    vertical-align: calc(
+      0.5cap - var(--icon-style-size, 1em) / 2 + var(--icon-style-voffset, -0.02em)
+    );
+    width: var(--icon-style-size, 1rem);
+    height: var(--icon-style-size, 1rem);
+    /* margin-inline-end: var(--icon-style-spacing, .3rem); */
+    background-color: var(--icon-style-color, currentColor);
+    mask: var(--icon-start) no-repeat center / contain;
+    pointer-events: none;
+    flex: none;
+    forced-color-adjust: none;
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -197,4 +224,52 @@ option:focus {
   background: var(--color-option);
   color: var(--color-primary-foreground);
   font-weight: 600;
+}
+
+
+button, a, span.plus {
+	:where(&) {
+		/* Redirect --icon to something more specific */
+		--icon-start: var(--icon);
+	}
+
+	&:hover {
+		--icon-start: var(--icon-hover, var(--icon));
+	}
+
+  &.moon {
+		--icon: var(--icon-moon);
+	}
+
+  &.sun {
+		--icon: var(--icon-sun);
+	}
+
+  &.system {
+		--icon: var(--icon-system);
+	}
+
+  &.delete {
+		--icon: var(--icon-delete);
+
+		&:hover {
+      --icon-style-color: var(--color-destructive);
+		}
+	}
+
+  &.edit {
+		--icon: var(--icon-edit);
+	}
+
+  &.save {
+		--icon: var(--icon-save);
+	}
+
+  &.plus {
+		--icon: var(--icon-plus);
+	}
+
+  &.arrow-left {
+		--icon: var(--icon-arrow-left);
+	}
 }

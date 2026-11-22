@@ -7,8 +7,6 @@ import { useReserveCategoriesStore } from '@/stores/reserveCategories'
 import CategorySelect from '@/components/category/CategorySelect.vue'
 import CommonConfirmDialog from '@/components/common/CommonConfirmDialog.vue'
 import CommonButton from '@/components/common/CommonButton.vue'
-import IconEdit from '@/components/icons/IconEdit.vue'
-import IconDelete from '@/components/icons/IconDelete.vue'
 
 const reserveCategoriesStore = useReserveCategoriesStore()
 const { categories } = storeToRefs(reserveCategoriesStore)
@@ -127,21 +125,15 @@ function clearInput() {
       <div class="form__buttons">
         <CommonButton
           :disabled="!categoryId"
-          className="form__button--delete"
+          className="form__button--delete delete"
           @buttonAction="handleDeleteClick"
         >
-          <template #icon>
-            <IconDelete />
-          </template>
         </CommonButton>
         <CommonButton
           :disabled="!categoryId || !categoryName || selectedCategoryName === categoryName"
-          className="form__button--update"
+          className="form__button--update edit"
           @buttonAction="updateCategoryAction"
         >
-          <template #icon>
-            <IconEdit />
-          </template>
         </CommonButton>
       </div>
     </div>
