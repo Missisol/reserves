@@ -14,7 +14,7 @@ const emit = defineEmits<{
   <div class="layout">
     <div class="button-back">
       <CommonButton
-        class="arrow-left"
+        className="arrow-left"
         @buttonAction="emit('action')"
       >
         <template #text>

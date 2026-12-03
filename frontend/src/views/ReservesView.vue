@@ -9,8 +9,8 @@ import { formatDate, formatQuantity, getStatusLabel, getToggleLabel } from '@/ut
 import { reserveTableColumns } from '@/utils/commonData'
 import CommonButton from '@/components/common/CommonButton.vue'
 import TransitionDropdown from '@/components/transition/TransitionDropdown.vue'
-import ReserveCategoryCreate from '@/components/reserves/ReserveCategoryCreate.vue'
-import ReserveCategoryManage from '@/components/reserves/ReserveCategoryManage.vue'
+import CategoryCreate from '@/components/category/CategoryCreate.vue'
+import CategoryManage from '@/components/category/CategoryManage.vue'
 import CommonConfirmDialog from '@/components/common/CommonConfirmDialog.vue'
 import CommonPagination from '@/components/common/CommonPagination.vue'
 import type { ReserveCategory, ReserveSortField, ReserveTableColumn } from '@/@types/reserve'
@@ -189,8 +189,8 @@ onBeforeUnmount(() => {
         v-if="isOpenCategoryManage"
         class="category-manage"
       >
-        <ReserveCategoryCreate />
-        <ReserveCategoryManage />
+        <CategoryCreate />
+        <CategoryManage />
       </div>
     </TransitionDropdown>
 
